@@ -6,7 +6,7 @@ All notable changes to this project are documented in this file.
 
 No changes yet.
 
-## [0.1.0] - Draft
+## [0.1.0] - 2026-07-28
 
 ### Added
 

@@ -26,15 +26,21 @@ Turn a failed pipeline into a focused investigation:
 - Propose the smallest safe next action
 - Draft an issue, incident update, or handoff summary
 
-### Planned: Release Readiness
+### [Release readiness](workflows/release-readiness/)
 
-Create a concise release decision brief from delivery evidence:
+Turn delivery evidence into a human-owned release recommendation:
 
-- Change summary
-- Test and pipeline status
-- Known risks and dependencies
-- Deployment and rollback considerations
-- Clear recommendation: proceed, proceed with conditions, or hold
+- Inventory change scope, tests, pipelines, dependencies, and approvals
+- Assess deployment, validation, monitoring, and rollback readiness
+- Separate confirmed risks from missing evidence
+- Recommend proceed, proceed with conditions, or hold
+- Define the smallest safe next action and decision checkpoint
+
+Together, the first three packs support a coherent software-delivery journey:
+
+```text
+Review the change -> diagnose the pipeline -> decide release readiness
+```
 
 ## Design principles
 
@@ -51,7 +57,7 @@ Create a concise release decision brief from delivery evidence:
 3. Ask the model to use the pack's output template.
 4. Verify the evidence and decide the next action as the human reviewer.
 
-Start with the [code-review workflow](workflows/code-review/) or the [CI/CD failure-triage workflow](workflows/ci-cd-failure-triage/). Both include sanitized examples.
+Start with the [code-review workflow](workflows/code-review/), [CI/CD failure-triage workflow](workflows/ci-cd-failure-triage/), or [release-readiness workflow](workflows/release-readiness/). Each includes a sanitized worked example.
 
 ## Boundaries
 
@@ -74,3 +80,9 @@ examples/
   sample-merge-request-review/
   sample-pipeline-triage/
 ```
+
+## Contributing and license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Workflow Pack Standard](WORKFLOW_PACK_STANDARD.md) before proposing a new pack or changing an existing one.
+
+Licensed under the [Apache License 2.0](LICENSE).

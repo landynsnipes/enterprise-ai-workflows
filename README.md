@@ -4,7 +4,15 @@ Practical, reusable workflow packs for using AI with real enterprise engineering
 
 This project focuses on workflows that help teams use ChatGPT and Claude to understand context, investigate failures, prepare decisions, and draft high-quality work—while people retain control of consequential actions.
 
-## Available workflow packs
+## Delivery journey
+
+```text
+Review change -> diagnose pipeline -> decide release readiness
+```
+
+Use the packs independently or as an evidence trail across a delivery decision.
+
+## Workflow packs
 
 ### [AI-assisted code review](workflows/code-review/)
 
@@ -36,12 +44,6 @@ Turn delivery evidence into a human-owned release recommendation:
 - Recommend proceed, proceed with conditions, or hold
 - Define the smallest safe next action and decision checkpoint
 
-Together, the first three packs support a coherent software-delivery journey:
-
-```text
-Review the change -> diagnose the pipeline -> decide release readiness
-```
-
 ## Design principles
 
 - Built around real jobs, not generic prompting
@@ -59,30 +61,39 @@ Review the change -> diagnose the pipeline -> decide release readiness
 
 Start with the [code-review workflow](workflows/code-review/), [CI/CD failure-triage workflow](workflows/ci-cd-failure-triage/), or [release-readiness workflow](workflows/release-readiness/). Each includes a sanitized worked example.
 
+## Validate the repository
+
+Requires Node.js (no packages to install):
+
+```sh
+node scripts/validate-workflow-packs.mjs
+```
+
+See [VALIDATION.md](VALIDATION.md) for the manual ChatGPT and Claude validation matrix.
+
 ## Boundaries
 
 These packs prepare analysis and draft communication; they do not connect to source-control, CI/CD, ticketing, or production systems. They do not approve pull requests, merge code, deploy software, or replace accountable engineering judgment.
 
-## Roadmap
+## Repository layout
 
 ```text
 workflows/
   code-review/
   ci-cd-failure-triage/
   release-readiness/
-
-templates/
-  evidence-summary/
-  engineering-handoff/
-  release-decision-brief/
-
-examples/
-  sample-merge-request-review/
-  sample-pipeline-triage/
+scripts/
+  validate-workflow-packs.mjs
+AGENTS.md
+CHANGELOG.md
+CONTRIBUTING.md
+VALIDATION.md
+WORKFLOW_PACK_STANDARD.md
+LICENSE
 ```
 
 ## Contributing and license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Workflow Pack Standard](WORKFLOW_PACK_STANDARD.md) before proposing a new pack or changing an existing one.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Workflow Pack Standard](WORKFLOW_PACK_STANDARD.md) before proposing a new pack or changing an existing one. See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 Licensed under the [Apache License 2.0](LICENSE).

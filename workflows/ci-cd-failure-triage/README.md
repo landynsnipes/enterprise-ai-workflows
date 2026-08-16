@@ -1,8 +1,8 @@
 # CI/CD Failure Triage
 
-An evidence-first workflow for investigating a failed CI/CD pipeline with ChatGPT or Claude.
+Investigate a failed CI/CD pipeline with ChatGPT or Claude using only the evidence you supply.
 
-It helps an engineer turn an unstructured failure into a focused, human-owned next action. It does not rerun jobs, change configuration, deploy software, or create tickets.
+It turns an unstructured failure into a focused next action that a person still owns. It does not rerun jobs, change configuration, deploy software, or create tickets.
 
 ## Use this workflow when
 
@@ -35,17 +35,17 @@ For a complete dry run, see the [sanitized dependency-install example](examples/
 
 ## Workflow
 
-1. **Establish the failure boundary** — identify the failed job, command, error, and what did not fail.
-2. **Classify the evidence** — separate code, test, dependency, configuration, environment, and external-service signals.
-3. **Form a bounded hypothesis** — state the most likely category and confidence only from supplied evidence.
-4. **Propose the smallest safe action** — recommend a reversible verification, a targeted fix, or an escalation.
-5. **Prepare the handoff** — draft an issue or status update with facts, open questions, owner, and next check.
+1. Establish the failure boundary. Identify the failed job, command, error, and what did not fail.
+2. Classify the evidence. Separate code, test, dependency, configuration, environment, and external-service signals.
+3. Form a bounded hypothesis. State the most likely category and confidence only from supplied evidence.
+4. Propose the smallest safe action: a reversible verification, a targeted fix, or an escalation.
+5. Prepare the handoff. Draft an issue or status update with facts, open questions, owner, and next check.
 
 ## Pack contents
 
-- [Prompt](prompt.md) — reusable instructions for ChatGPT or Claude.
-- [Output template](output-template.md) — a consistent triage result.
-- [Worked example](examples/private-registry-triage.md) — supplied evidence and an evidence-bounded outcome.
+- [Prompt](prompt.md): instructions for ChatGPT or Claude.
+- [Output template](output-template.md): the triage result format.
+- [Worked example](examples/private-registry-triage.md): supplied evidence and a bounded outcome.
 
 ## Boundaries and limitations
 

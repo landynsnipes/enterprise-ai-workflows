@@ -1,16 +1,14 @@
 # Enterprise AI Workflows
 
-Practical, reusable workflow packs for using AI with real enterprise engineering and operations work.
+Copy-paste packs for ChatGPT and Claude. Use them to review a change, triage a failed pipeline, or decide whether a release is ready. People still own the merge, the deploy, and the call.
 
-This project focuses on workflows that help teams use ChatGPT and Claude to understand context, investigate failures, prepare decisions, and draft high-quality work—while people retain control of consequential actions.
-
-## Delivery journey
+## Delivery sequence
 
 ```text
 Review change -> diagnose pipeline -> decide release readiness
 ```
 
-Use the packs independently or as an evidence trail across a delivery decision.
+Use one pack on its own, or keep the outputs as an evidence trail across a delivery decision.
 
 ## Workflow packs
 
@@ -21,7 +19,7 @@ Turn a merge request or pull request into a structured review:
 - Summarize the intended change
 - Identify architectural, reliability, and maintainability risks
 - Check test coverage and deployment implications
-- Draft specific, actionable review feedback
+- Draft specific review feedback
 - Separate confirmed findings from questions and assumptions
 
 ### [CI/CD failure triage](workflows/ci-cd-failure-triage/)
@@ -44,13 +42,9 @@ Turn delivery evidence into a human-owned release recommendation:
 - Recommend proceed, proceed with conditions, or hold
 - Define the smallest safe next action and decision checkpoint
 
-## Design principles
+## How the packs work
 
-- Built around real jobs, not generic prompting
-- Platform-aware: useful in ChatGPT and Claude
-- Evidence first: cite the source data used in conclusions
-- Human-approved actions for consequential changes
-- Easy to adapt to an organization's existing tools and terminology
+Each pack is a job with required inputs, not a generic prompt. It works in ChatGPT and Claude. Cite the evidence you actually supplied. Keep approvals, merges, deploys, and production changes with a person. Rename terms to match your tools.
 
 ## Quick start
 
@@ -73,7 +67,7 @@ See [VALIDATION.md](VALIDATION.md) for the manual ChatGPT and Claude validation 
 
 ## Boundaries
 
-These packs prepare analysis and draft communication; they do not connect to source-control, CI/CD, ticketing, or production systems. They do not approve pull requests, merge code, deploy software, or replace accountable engineering judgment.
+These packs prepare analysis and draft communication. They do not connect to source-control, CI/CD, ticketing, or production systems. They do not approve pull requests, merge code, deploy software, or replace accountable engineering judgment.
 
 ## Repository layout
 

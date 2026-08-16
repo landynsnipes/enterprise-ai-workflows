@@ -1,10 +1,8 @@
 # Contributing
 
-Thank you for helping improve Enterprise AI Workflows.
-
 ## What belongs here
 
-Contributions should improve a bounded, evidence-first workflow for real enterprise engineering or operations work. A workflow pack should help a human prepare analysis, a decision, or a draft while leaving consequential actions under human control.
+A pack should help someone prepare analysis, a decision, or a draft for a real engineering or operations job. Consequential actions stay with a person.
 
 ## Workflow-pack requirements
 

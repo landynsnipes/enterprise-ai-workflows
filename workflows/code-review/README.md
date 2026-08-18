@@ -42,7 +42,8 @@ For a complete dry run, see the [sanitized payment-retry example](examples/payme
 
 ## Pack contents
 
-- [Prompt](prompt.md): instructions for ChatGPT or Claude.
+- [Skill instructions](SKILL.md): canonical agent instructions.
+- [Prompt](prompt.md): copy-paste instructions for ChatGPT or Claude.
 - [Output template](output-template.md): the review format.
 - [Worked example](examples/payment-retry-review.md): supplied evidence and a bounded review.
 

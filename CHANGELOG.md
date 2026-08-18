@@ -4,7 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
-No changes yet.
+### Added
+
+- Skill pack standard and `skills/` layout using canonical `SKILL.md` instructions plus ChatGPT, Claude, and Cursor adapters.
+- Ten evidence-bounded skills: incident response, root-cause analysis, log investigator, postmortem, infrastructure troubleshooter, runbook generator, production change plan, architecture review, security review, and dependency upgrade review. Each includes a sanitized worked example and platform adapters.
+- `SKILL.md` adapters on the existing code-review, CI/CD triage, and release-readiness workflow packs.
+- Validator coverage for skill frontmatter, skill adapters, skill-pack structure, example template headings, and hard-rule invariants.
+- Cursor evidence-only dry-runs recorded in `VALIDATION.md` for six skills; ChatGPT and Claude skill runs remain pending.
 
 ## [0.1.0] - 2026-07-28
 

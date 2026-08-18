@@ -1,10 +1,11 @@
 # Workflow Pack Standard
 
-Use this checklist when creating or reviewing a workflow pack.
+Use this checklist when creating or reviewing a workflow pack under `workflows/`. New agent skills should follow the [Skill Pack Standard](SKILL_PACK_STANDARD.md).
 
 ## Required structure
 
 - [ ] README identifies the user, bounded job, required inputs, workflow, outcome, and limitations.
+- [ ] `SKILL.md` has `name` and `description` frontmatter; `name` matches the directory.
 - [ ] Prompt limits conclusions to supplied evidence and prohibits invented context.
 - [ ] Output template separates findings, uncertainty, decision, and next action.
 - [ ] Worked example contains sanitized evidence and a complete example output.

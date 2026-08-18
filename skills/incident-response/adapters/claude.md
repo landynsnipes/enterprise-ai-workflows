@@ -1,0 +1,8 @@
+# Claude adapter
+
+1. Copy the `incident-response` directory (the folder that contains `SKILL.md`) into your Claude skills location, or upload it as a skill ZIP if your product supports that.
+2. Confirm the directory name is `incident-response` and matches the `name` field in `SKILL.md`.
+3. Start a conversation, attach sanitized evidence, and ask for incident-response analysis.
+4. If Claude does not load the skill, paste the `SKILL.md` body and point it at [output-template.md](../output-template.md).
+
+Do not fork `SKILL.md` into a Claude-only prompt.

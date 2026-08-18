@@ -53,7 +53,8 @@ A recommendation is not authorization. The accountable human or change process m
 
 ## Pack contents
 
-- [Prompt](prompt.md): instructions for ChatGPT or Claude.
+- [Skill instructions](SKILL.md): canonical agent instructions.
+- [Prompt](prompt.md): copy-paste instructions for ChatGPT or Claude.
 - [Output template](output-template.md): the release-decision brief format.
 - [Worked example](examples/billing-service-release.md): supplied evidence and a bounded recommendation.
 

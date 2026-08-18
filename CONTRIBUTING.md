@@ -4,16 +4,31 @@
 
 A pack should help someone prepare analysis, a decision, or a draft for a real engineering or operations job. Consequential actions stay with a person.
 
+Prefer a new **skill pack** under `skills/` when the job should load in Claude or Cursor as a `SKILL.md` directory. Keep or update a **workflow pack** under `workflows/` when the primary use is ChatGPT/Claude copy-paste and the pack already exists.
+
+## Skill-pack requirements
+
+Every new skill under `skills/` must include:
+
+- `SKILL.md` with `name` and `description` frontmatter; `name` must match the directory.
+- `README.md` describing the user, job, inputs, steps, boundaries, and quality standard.
+- `output-template.md` with a reusable, decision-oriented structure.
+- At least one realistic, sanitized worked example containing both inputs and output.
+- Thin adapters in `adapters/` for ChatGPT, Claude, and Cursor that do not fork the instructions.
+
+Follow the [Skill Pack Standard](SKILL_PACK_STANDARD.md). Do not invent telemetry, confirm a cause from symptoms alone, or authorize production action.
+
 ## Workflow-pack requirements
 
-Every new pack must include:
+Every pack under `workflows/` must include:
 
 - `README.md` describing the user, job, inputs, steps, boundaries, and quality standard.
+- `SKILL.md` with `name` and `description` frontmatter; `name` must match the directory.
 - `prompt.md` that limits conclusions to supplied evidence.
 - `output-template.md` with a reusable, decision-oriented structure.
 - At least one realistic, sanitized worked example containing both inputs and output.
 
-Use relative links, concise language, and platform-neutral instructions compatible with ChatGPT and Claude.
+Keep `SKILL.md` and `prompt.md` aligned. Use relative links, concise language, and platform-neutral instructions.
 
 ## Quality checklist
 
@@ -21,15 +36,16 @@ Before opening a pull request:
 
 - Verify every local Markdown link.
 - Remove credentials, customer data, internal URLs, and sensitive logs.
-- Separate confirmed facts from assumptions, gaps, and questions.
+- Separate confirmed facts from inferences, assumptions, gaps, and questions.
 - Require specific evidence citations for material claims.
 - Recommend the smallest safe next action.
 - Keep approvals, merges, deployments, production changes, and external communication human-controlled.
-- Run the example through both ChatGPT and Claude and correct material ambiguity or inconsistency.
+- Run `node scripts/validate-workflow-packs.mjs`.
+- Run the example through at least one target product and record the result in `VALIDATION.md`.
 
 ## Pull requests
 
-Keep each pull request focused on one workflow or one repository-wide improvement. Explain:
+Keep each pull request focused on one workflow, one skill, or one repository-wide improvement. Explain:
 
 - the job the change supports;
 - the evidence and output shape;

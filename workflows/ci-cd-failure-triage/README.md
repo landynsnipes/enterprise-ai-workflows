@@ -43,7 +43,8 @@ For a complete dry run, see the [sanitized dependency-install example](examples/
 
 ## Pack contents
 
-- [Prompt](prompt.md): instructions for ChatGPT or Claude.
+- [Skill instructions](SKILL.md): canonical agent instructions.
+- [Prompt](prompt.md): copy-paste instructions for ChatGPT or Claude.
 - [Output template](output-template.md): the triage result format.
 - [Worked example](examples/private-registry-triage.md): supplied evidence and a bounded outcome.
 

@@ -21,4 +21,6 @@ Separate confirmed findings from assumptions, missing evidence, and questions. D
 
 Return the result using [output-template.md](output-template.md).
 
+Optional follow-ups (focus on tests; focus on delivery risk) live in [prompt.md](prompt.md). Use them when the human asks.
+
 This folder is a legacy workflow pack. The copy-paste prompt is [prompt.md](prompt.md). Keep the two aligned.

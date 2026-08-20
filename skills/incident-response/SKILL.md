@@ -45,7 +45,13 @@ If the job is causal analysis rather than active response, point the human to th
 
 ## Confidence
 
-High / Medium / Low for impact, cause, and recovery readiness separately. Missing customer-impact evidence means impact confidence is Low.
+High / Medium / Low for **impact**, **cause**, and **recovery readiness** separately. Do not use one confidence value for all three.
+
+- **Impact:** Low when there are no tickets, error-rate signals, or completion-status facts. Ticket or user-report evidence supports Medium even if revenue is Unknown. Revenue remaining Unknown is not by itself Low impact.
+- **Cause:** Medium when a leading hypothesis exists; Low when several untested mechanisms remain.
+- **Recovery readiness:** Low when rollback or flag-off has not been tried or validated.
+
+The severity-recommendation confidence is how sure the **SEV** label is, not a substitute for the three fields above.
 
 ## Output
 

@@ -6,6 +6,8 @@ Use this checklist when creating or reviewing a workflow pack under `workflows/`
 
 - [ ] README identifies the user, bounded job, required inputs, workflow, outcome, and limitations.
 - [ ] `SKILL.md` has `name` and `description` frontmatter; `name` matches the directory.
+- [ ] `SKILL.md` core instructions stay aligned with `prompt.md`; optional follow-ups in `prompt.md` are linked from `SKILL.md`.
+- [ ] Output template includes a Human decision that is not authorization.
 - [ ] Prompt limits conclusions to supplied evidence and prohibits invented context.
 - [ ] Output template separates findings, uncertainty, decision, and next action.
 - [ ] Worked example contains sanitized evidence and a complete example output.
@@ -17,6 +19,8 @@ Use this checklist when creating or reviewing a workflow pack under `workflows/`
 - [ ] Confirmed facts are separate from assumptions, missing inputs, and questions.
 - [ ] Confidence is calibrated to the supplied evidence.
 - [ ] Missing evidence is not presented as proof of failure.
+
+Workflow packs do not require the skill-pack epistemic labels (`Observed fact` / `Inference` / `Assumption` / `Unknown`). Use the shorter confirmed-vs-assumption split unless you are converting the pack into a full skill.
 
 ## Human control
 

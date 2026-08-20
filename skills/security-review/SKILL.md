@@ -28,6 +28,13 @@ Attack surface; authentication; authorization; secrets and credentials; sensitiv
 1. Restate the change or system and trust boundaries that are evidenced.
 2. Inventory evidence.
 3. Findings with severity `blocker` | `important` | `suggestion` | `question`.
+
+Severity boundaries:
+
+- **blocker:** the supplied diff or config evidentially writes secrets/credentials, or exposes a sensitive action with no access control in the supplied registration path.
+- **important:** a likely missing control (for example no authz on the new route) when global middleware was not supplied. Do not promote this to blocker solely because unseen middleware might be absent.
+- **suggestion:** optional hardening.
+- **question:** missing context needed before a severity can be raised.
 4. For each finding: what is exposed, to whom (if known), evidence, smallest hardening step.
 5. Recommend `REQUEST CHANGES` | `APPROVE WITH COMMENTS` | `NEEDS MORE CONTEXT`. Do not use unconditional approve unless no material security question remains in supplied evidence.
 

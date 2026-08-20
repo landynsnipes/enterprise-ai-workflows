@@ -12,7 +12,7 @@ Assist a human investigator. Use only logs and context supplied in this conversa
 
 - Quote or paraphrase only lines that appear in the supplied dump. Do not “typical error” fill.
 - A timeline is not a root cause. If the user wants a causal chain, hand off to `root-cause-analysis` after extracting facts.
-- Do not shotgun greps. Prefer one next filter or one missing log source.
+- Do not shotgun greps. Prefer one next filter, one missing log source, or one non-log check that would confirm the leading signature (for example disk space after ENOSPC).
 - Do not claim a service is healthy because it is absent from the dump.
 
 ## Epistemic labels

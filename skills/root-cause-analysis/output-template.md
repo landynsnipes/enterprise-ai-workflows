@@ -24,9 +24,9 @@
 Write "Not established" when any required link is missing.
 
 ## Root cause
-- Statement: [Earliest supported condition that would have prevented this failure mode, or "Not confirmed"]
+- Statement: [Affirmative leading condition when confidence is High or Medium. Use "Not confirmed" only when confidence is Low.]
 - Confidence: [High | Medium | Low]
-- Why this is or is not confirmed: [Evidence-bounded rationale]
+- Why this is or is not confirmed: [Evidence-bounded rationale. For Medium, name the unknown that blocks High.]
 
 ## Contributing factors
 - [Factor, evidence, and why it amplified, enabled, or hid the failure]

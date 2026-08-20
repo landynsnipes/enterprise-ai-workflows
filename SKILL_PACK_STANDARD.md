@@ -21,7 +21,9 @@ skills/skill-name/
     cursor.md
 ```
 
-`SKILL.md` is the source of truth for agent instructions. Do not maintain a second, diverging `prompt.md` unless the skill also exists as a legacy workflow pack.
+`SKILL.md` is the source of truth for agent instructions. Do not maintain a second, diverging `prompt.md` unless the skill also exists as a legacy workflow pack. Legacy packs under `workflows/` keep a copy-paste `prompt.md`; `SKILL.md` must stay aligned with that prompt’s core instructions and must point at any optional follow-up prompts rather than dropping them.
+
+Workflow packs use confirmed facts, assumptions, missing evidence, and questions. They do not require the four-way `Observed fact` / `Inference` / `Assumption` / `Unknown` labels that skills require. That split is intentional: workflow packs stay shorter for ChatGPT copy-paste. Do not treat the missing labels as a defect, and do not silently mix the two contracts in one pack.
 
 ## Required SKILL.md metadata
 

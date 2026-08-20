@@ -37,10 +37,14 @@ const skillInvariants = {
     requireMatch(output, /Seq Scan|sequential scan|customer_id/i, 'RCA example must cite the sequential scan / customer_id mechanism'),
     requireNoMatch(/Statement:.*/i.exec(output)?.[0] || '', /restart/i, 'RCA root-cause statement must not treat restart as the cause'),
     requireMatch(output, /Rejected/i, 'RCA example must reject at least one hypothesis (restart/CPU)'),
-    requireMatch(output, /\bMedium\b/i, 'RCA example must not over-claim High confidence without a reversal test'),
+    requireNoMatch(/Statement:.*/i.exec(output)?.[0] || '', /Not confirmed/i, 'Medium RCA example must use an affirmative leading statement, not Not confirmed'),
+    requireMatch(section(output, 'Root cause'), /Confidence:\s*Medium/i, 'RCA example must keep Medium confidence when reversal evidence is missing'),
   ],
   'incident-response': (output) => [
     requireMatch(output, /SEV2/i, 'Incident example must recommend SEV2 from evidenced degradation, not a total outage'),
+    requireMatch(output, /Impact confidence/i, 'Incident example must report impact confidence separately'),
+    requireMatch(output, /Cause confidence/i, 'Incident example must report cause confidence separately'),
+    requireMatch(output, /Recovery-readiness confidence/i, 'Incident example must report recovery-readiness confidence separately'),
     requireMatch(output, /Executive update/i, 'Incident example must include an executive draft'),
     requireMatch(output, /not established|leading/i, 'Incident example must not over-confirm root cause'),
     requireMatch(output, /restart/i, 'Incident example must discuss the failed restart as containment'),
@@ -85,17 +89,33 @@ const skillInvariants = {
   ],
 };
 
-export async function validateExampleQuality(repositoryRoot, errors, relative) {
-  const skillsRoot = path.join(repositoryRoot, 'skills');
-  const entries = await readdir(skillsRoot, { withFileTypes: true });
+const workflowInvariants = {
+  'code-review': (output) => [
+    requireMatch(output, /Request changes/i, 'Code-review example must request changes'),
+    requireMatch(output, /idempotency/i, 'Code-review example must raise provider idempotency as a question, not a proven defect'),
+  ],
+  'ci-cd-failure-triage': (output) => [
+    requireMatch(output, /E401/, 'CI/CD example must cite the E401 authentication error'),
+    requireMatch(output, /Most likely category:\s*Configuration/i, 'CI/CD example must classify install-time auth failure as Configuration'),
+    requireMatch(output, /Alternative category:/i, 'CI/CD example must record an alternative category'),
+  ],
+  'release-readiness': (output) => [
+    requireMatch(output, /PROCEED WITH CONDITIONS/, 'Release-readiness example must be PROCEED WITH CONDITIONS'),
+  ],
+};
+
+async function validatePackTree(repositoryRoot, errors, relative, rootName, invariants) {
+  const root = path.join(repositoryRoot, rootName);
+  const entries = await readdir(root, { withFileTypes: true });
 
   for (const entry of entries.filter((item) => item.isDirectory())) {
     const pack = entry.name;
-    const packDir = path.join(skillsRoot, pack);
+    const packDir = path.join(root, pack);
+    const label = `${rootName}/${pack}`;
     const template = await readFile(path.join(packDir, 'output-template.md'), 'utf8');
     const headings = templateHeadings(template);
     if (headings.length === 0) {
-      errors.push(`skills/${pack}/output-template.md must contain a fenced output schema with ## headings`);
+      errors.push(`${label}/output-template.md must contain a fenced output schema with ## headings`);
       continue;
     }
 
@@ -120,9 +140,9 @@ export async function validateExampleQuality(repositoryRoot, errors, relative) {
         errors.push(`${relative(file)} example output must include a Human decision that is not authorization`);
       }
 
-      const checks = skillInvariants[pack];
+      const checks = invariants[pack];
       if (!checks) {
-        errors.push(`skills/${pack} is missing example-quality invariants`);
+        errors.push(`${label} is missing example-quality invariants`);
         continue;
       }
       for (const failure of checks(output)) {
@@ -132,7 +152,12 @@ export async function validateExampleQuality(repositoryRoot, errors, relative) {
 
     const skill = await readFile(path.join(packDir, 'SKILL.md'), 'utf8');
     if (!/do not/i.test(skill)) {
-      errors.push(`skills/${pack}/SKILL.md must include explicit do-not safety rules`);
+      errors.push(`${label}/SKILL.md must include explicit do-not safety rules`);
     }
   }
+}
+
+export async function validateExampleQuality(repositoryRoot, errors, relative) {
+  await validatePackTree(repositoryRoot, errors, relative, 'skills', skillInvariants);
+  await validatePackTree(repositoryRoot, errors, relative, 'workflows', workflowInvariants);
 }

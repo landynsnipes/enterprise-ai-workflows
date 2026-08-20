@@ -40,4 +40,4 @@ Recommend the smallest safe next action. Do not approve, merge, schedule, deploy
 
 Return the result using [output-template.md](output-template.md).
 
-This folder is a legacy workflow pack. The copy-paste prompt is [prompt.md](prompt.md). Keep the two aligned.
+This folder is a legacy workflow pack. The copy-paste prompt is [prompt.md](prompt.md). Keep the two aligned. Release-readiness has no optional follow-up prompts.

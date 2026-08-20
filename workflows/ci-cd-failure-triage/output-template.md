@@ -11,6 +11,7 @@
 
 ## Assessment
 - Most likely category: [Code | Test | Dependency | Configuration | Environment | External service | Unknown]
+- Alternative category: [Second label that also fits, or "None"]
 - Confidence: [High | Medium | Low]
 - Confirmed facts: [Bullets with evidence.]
 - Working hypothesis: [Clearly labeled hypothesis and supporting evidence.]
@@ -21,6 +22,9 @@
 
 ## Handoff or status update draft
 [Concise factual update.]
+
+## Human decision
+[Record the operator's decision here. AI output is not authorization.]
 ```
 
 Omit sections that are genuinely not applicable, but do not omit uncertainty merely to make the result shorter. Do not label a root cause as confirmed unless the supplied evidence establishes it.

@@ -81,6 +81,52 @@ function parseFrontmatter(content, file) {
   return fields;
 }
 
+function stripFrontmatter(content) {
+  return content.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, '');
+}
+
+function extractFirstTextFence(content) {
+  const match = content.match(/```text\r?\n([\s\S]*?)```/);
+  return match ? match[1] : '';
+}
+
+function normalizeForAlignment(text) {
+  return text
+    .replace(/\[output-template\.md\]\(output-template\.md\)/gi, 'the output template')
+    .replace(/the output template in this workflow pack/gi, 'the output template')
+    .replace(/the supplied output template/gi, 'the output template')
+    .replace(/you are assisting a human (?:engineer|owner) with/gi, 'assist a human with')
+    .replace(/assist a human engineer with/gi, 'assist a human with')
+    .replace(/assist a human owner with/gi, 'assist a human with')
+    .replace(/[*`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function validatePromptSkillAlignment(packName, prompt, skill) {
+  const fence = extractFirstTextFence(prompt);
+  if (!fence.trim()) {
+    errors.push(`${packName}/prompt.md must contain a fenced copy-paste prompt`);
+    return;
+  }
+
+  const skillNorm = normalizeForAlignment(stripFrontmatter(skill));
+  const paragraphs = fence.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter((paragraph) => paragraph.length >= 60);
+
+  for (const paragraph of paragraphs) {
+    const needle = normalizeForAlignment(paragraph).slice(0, 120);
+    if (needle.length < 40) continue;
+    if (!skillNorm.includes(needle)) {
+      errors.push(`${packName}/SKILL.md is missing aligned prompt.md text starting: "${paragraph.slice(0, 80)}"`);
+    }
+  }
+
+  if (/## Optional follow-up prompts/i.test(prompt) && !/follow-up/i.test(skill)) {
+    errors.push(`${packName}/SKILL.md must point to optional follow-up prompts in prompt.md`);
+  }
+}
+
 function validateSkillFrontmatter(file, expectedName, content) {
   const fields = parseFrontmatter(content, file);
   if (!fields) return;
@@ -168,6 +214,16 @@ async function validateWorkflowPack(packName) {
     if (filename === 'SKILL.md') {
       validateSkillFrontmatter(file, packName, content);
     }
+  }
+
+  const promptPath = path.join(packDirectory, 'prompt.md');
+  const skillPath = path.join(packDirectory, 'SKILL.md');
+  if (await exists(promptPath) && await exists(skillPath)) {
+    validatePromptSkillAlignment(
+      packName,
+      await readFile(promptPath, 'utf8'),
+      await readFile(skillPath, 'utf8'),
+    );
   }
 
   await validateExamples(packDirectory, packName);

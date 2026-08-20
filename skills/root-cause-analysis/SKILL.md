@@ -53,11 +53,11 @@ Work in this order. Do not skip to corrective action.
 
 ## Confidence
 
-- **High:** mechanism is directly evidenced; alternatives are rejected or weakly competing.
-- **Medium:** leading mechanism is consistent with evidence; at least one material unknown remains.
-- **Low:** multiple untested hypotheses remain, or the timeline does not distinguish them.
+- **High:** mechanism is directly evidenced; alternatives are rejected or weakly competing. The statement is a confirmed root cause.
+- **Medium:** leading mechanism is consistent with evidence; at least one material unknown remains. Write an affirmative leading statement. Do not replace it with a bare `Not confirmed`.
+- **Low:** multiple untested hypotheses remain, or the timeline does not distinguish them. Use `Not confirmed` as the statement.
 
-Use `Not confirmed` for root cause whenever confidence is not High.
+The statement and the confidence line must agree. Restart, CPU, and similar symptoms are never the statement.
 
 ## Output
 

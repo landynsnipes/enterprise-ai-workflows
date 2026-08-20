@@ -9,7 +9,10 @@
 
 ## Severity recommendation
 - Suggested severity: [SEV1 | SEV2 | SEV3 | SEV4 | Insufficient evidence]
-- Confidence: [High | Medium | Low]
+- Severity confidence: [High | Medium | Low]
+- Impact confidence: [High | Medium | Low]
+- Cause confidence: [High | Medium | Low]
+- Recovery-readiness confidence: [High | Medium | Low]
 - Rationale: [Cited impact only. Do not inflate.]
 
 ## Affected systems and blast radius

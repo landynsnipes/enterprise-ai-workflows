@@ -59,8 +59,11 @@ This fictitious example demonstrates active incident response with limited sanit
 ## Severity recommendation
 
 - Suggested severity: SEV2
-- Confidence: Medium
-- Rationale: User-facing checkout is degraded and 14 users reported it (`incident-ticket.md`). Error rate is not elevated and completions still occur, so this is not evidenced as a full outage. Revenue impact is Unknown.
+- Severity confidence: Medium
+- Impact confidence: Medium (14 user reports; revenue Unknown)
+- Cause confidence: Medium (leading PAY-512 / pool hypothesis; provider untested)
+- Recovery-readiness confidence: Low (rollback not attempted; restart already failed as lasting containment)
+- Rationale: User-facing checkout is degraded and 14 users reported it (`incident-ticket.md`). Error rate is not elevated and completions still occur, so this is not evidenced as a full outage. A commander may still choose SEV3 because revenue is Unknown.
 
 ## Affected systems and blast radius
 

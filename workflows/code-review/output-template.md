@@ -24,6 +24,9 @@
 
 ## Recommendation
 [Approve | Approve with comments | Request changes | Needs more context]
+
+## Human decision
+[Record the reviewer's decision here. AI output is not authorization.]
 ```
 
 Omit empty sections rather than adding filler. A recommendation of **Approve** means no material concern was found in the supplied evidence; it does not mean the change is guaranteed correct.

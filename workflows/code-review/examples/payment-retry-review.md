@@ -62,6 +62,10 @@ The change retries `provider.charge(request)` once after a `503` response. The s
 
 Request changes
 
+## Human decision
+
+[Record the reviewer's decision here. AI output is not authorization.]
+
 ## Why this is a useful result
 
 The duplicate-charge risk is a conditional concern based directly on the second request in the diff, not a claim that duplicate charges are occurring. The missing idempotency evidence is explicitly identified as a question for the human reviewer to resolve.

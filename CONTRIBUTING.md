@@ -28,7 +28,7 @@ Every pack under `workflows/` must include:
 - `output-template.md` with a reusable, decision-oriented structure.
 - At least one realistic, sanitized worked example containing both inputs and output.
 
-Keep `SKILL.md` and `prompt.md` aligned. Use relative links, concise language, and platform-neutral instructions.
+Keep `SKILL.md` and `prompt.md` aligned; the validator checks that. Point `SKILL.md` at any optional follow-up prompts instead of dropping them. Include a Human decision that is not authorization. Workflow packs keep the shorter confirmed-vs-assumption split; they do not require skill-pack epistemic labels.
 
 ## Quality checklist
 

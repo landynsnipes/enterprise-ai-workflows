@@ -50,7 +50,8 @@ The `unit-tests` job failed before tests started. `npm ci` returned `E401` and r
 
 ## Assessment
 
-- Most likely category: Environment
+- Most likely category: Configuration
+- Alternative category: Environment or External service (no runner or registry-status evidence was supplied)
 - Confidence: Medium
 - Confirmed facts:
   - The failing command was `npm ci` and it exited with `E401`.
@@ -70,6 +71,10 @@ Have the CI platform or package-registry owner verify that the job received its 
 
 `web-store / verify` failed before test execution because `npm ci` received an `E401` authentication response from the package registry. The pull request changes documentation only, and the same branch passed dependency installation 35 minutes earlier. Please verify registry credential injection for the shared runner and check for similar failures. No application-code defect is evidenced by the current log.
 
+## Human decision
+
+[Record the operator's decision here. AI output is not authorization.]
+
 ## Why this is a useful result
 
-The package-registry authentication error is a confirmed observation. The cause is intentionally kept as a medium-confidence hypothesis, with specific evidence needed before any credential or configuration action.
+The package-registry authentication error is a confirmed observation. The most likely category is Configuration because the failure is an install-time credential rejection; Environment and External service remain alternatives until runner and registry status are supplied. The cause is intentionally kept as a medium-confidence hypothesis.
